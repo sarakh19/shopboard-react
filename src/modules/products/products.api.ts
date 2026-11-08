@@ -20,6 +20,13 @@ function isApiProduct(value: unknown): value is ApiProduct {
   )
 }
 
+function parseProduct(data: unknown): ApiProduct {
+  if (!isApiProduct(data)) {
+    throw new Error('The server returned a product in an unexpected format')
+  }
+  return data
+}
+
 // The API answers { items: ApiProduct[], total: number }.
 function parseProducts(data: unknown): ApiProduct[] {
   if (!isRecord(data) || !Array.isArray(data.items)) {
@@ -44,7 +51,13 @@ function toProduct(apiProduct: ApiProduct): Product {
   }
 }
 
-export async function fetchProducts(signal?: AbortSignal): Promise<Product[]> {
-  const apiProducts = await getJson(PRODUCTS_PATH, parseProducts, signal)
+export async function fetchProducts(): Promise<Product[]> {
+  const apiProducts = await getJson(PRODUCTS_PATH, parseProducts)
   return apiProducts.map(toProduct)
+}
+
+// GET /api/products/:id. The API answers 404 for an unknown id.
+export async function fetchProduct(id: number): Promise<Product> {
+  const apiProduct = await getJson(`${PRODUCTS_PATH}/${id}`, parseProduct)
+  return toProduct(apiProduct)
 }

@@ -48,8 +48,9 @@ export function getCartLines(cart: Cart, products: Product[]): CartLine[] {
   })
 }
 
-export function getCartCount(lines: CartLine[]): number {
-  return lines.reduce((count, line) => count + line.quantity, 0)
+// Works for saved items (the header badge, no products needed) and for cart lines.
+export function getCartCount(items: { quantity: number }[]): number {
+  return items.reduce((count, item) => count + item.quantity, 0)
 }
 
 export function getCartTotal(lines: CartLine[]): number {

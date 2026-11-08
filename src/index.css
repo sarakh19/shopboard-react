@@ -1,3 +1,36 @@
+@import 'tailwindcss';
+
+/* shadcn/ui components use Tailwind color names (bg-primary, border-input…).
+   They are mapped to the ShopBoard tokens below, so the checkout form uses
+   the same colors as the rest of the app, in light and dark mode.
+   `inline reference`: the utilities use these values directly and Tailwind
+   emits no variables of its own, so the tokens in :root stay the only ones. */
+@theme inline reference {
+  --color-background: var(--color-surface);
+  --color-foreground: var(--color-text);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-surface);
+  --color-destructive: var(--color-danger);
+  --color-input: var(--color-border);
+  --color-ring: var(--color-primary);
+  --color-muted-foreground: var(--color-muted);
+  --color-accent: var(--color-primary-soft);
+  --color-accent-foreground: var(--color-text);
+}
+
+/* Tailwind's reset removes these browser defaults; ShopBoard relies on them. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 /* ShopBoard — mobile-first styles. Base rules target small screens;
    min-width media queries add layout for larger screens. */
 
@@ -83,6 +116,7 @@ ul {
 
 a {
   color: var(--color-primary);
+  text-decoration: underline;
 }
 
 :focus-visible {
@@ -143,8 +177,13 @@ a {
   text-decoration: none;
 }
 
-.nav-list a:hover {
+.nav-list a:hover,
+.nav-list a.active {
   color: var(--color-primary);
+}
+
+.nav-list a.active {
+  font-weight: 600;
 }
 
 .badge {
@@ -182,6 +221,15 @@ a {
 main {
   flex: 1;
   padding-bottom: var(--space-8);
+}
+
+.page {
+  padding-top: var(--space-6);
+}
+
+.page-title {
+  font-size: 1.5rem;
+  line-height: 1.25;
 }
 
 .layout {
@@ -324,6 +372,16 @@ main {
   font-size: 1.0625rem;
 }
 
+.product-card__name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-card__name a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
 .product-card__price {
   font-weight: 700;
   font-size: 1.125rem;
@@ -348,6 +406,24 @@ main {
   color: var(--color-success);
   font-size: 0.875rem;
   font-weight: 600;
+}
+
+/* ---------- Product details ---------- */
+
+.product-details {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  max-width: 32rem;
+}
+
+.product-details__name {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.product-details__stock {
+  color: var(--color-muted);
 }
 
 /* ---------- Status messages ---------- */
@@ -427,6 +503,17 @@ main {
   font-weight: 700;
 }
 
+.cart-page {
+  max-width: 48rem;
+}
+
+.order-list {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -463,7 +550,7 @@ main {
     grid-template-columns: 1fr 340px;
   }
 
-  .cart-panel {
+  .summary-panel {
     position: sticky;
     top: calc(3.5rem + var(--space-4));
   }

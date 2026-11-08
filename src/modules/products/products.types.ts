@@ -26,9 +26,3 @@ export interface ProductFilters {
   price: PriceRange
   sort: SortOrder
 }
-
-// A discriminated union: each status carries only the data that makes sense for it.
-export type ProductsState =
-  | { status: 'loading' }
-  | { status: 'error'; message: string }
-  | { status: 'success'; products: Product[] }

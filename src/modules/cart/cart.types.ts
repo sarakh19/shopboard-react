@@ -15,3 +15,16 @@ export interface CartLine {
   quantity: number
   subtotal: number
 }
+
+// What the cart Context gives to components: the saved items, values derived
+// from them, and the actions. Components change the cart only through these actions.
+export interface CartContextValue {
+  items: Cart
+  count: number
+  getQuantity: (productId: number) => number
+  addToCart: (product: Product) => void
+  increase: (productId: number) => void
+  decrease: (productId: number) => void
+  remove: (productId: number) => void
+  clearCart: () => void
+}

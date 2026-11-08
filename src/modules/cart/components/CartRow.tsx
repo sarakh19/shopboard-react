@@ -1,15 +1,15 @@
 import { formatPrice } from '../../../shared/formatPrice'
 import type { CartLine } from '../cart.types'
+import { useCart } from '../useCart'
 
 interface CartRowProps {
   line: CartLine
-  onIncrease: (productId: number) => void
-  onDecrease: (productId: number) => void
-  onRemove: (productId: number) => void
 }
 
-function CartRow({ line, onIncrease, onDecrease, onRemove }: CartRowProps) {
+function CartRow({ line }: CartRowProps) {
   const { product, quantity, subtotal } = line
+  // The row changes the cart only through the actions the provider gives.
+  const { increase, decrease, remove } = useCart()
 
   return (
     <li className="cart-row">
@@ -22,7 +22,7 @@ function CartRow({ line, onIncrease, onDecrease, onRemove }: CartRowProps) {
         <button
           className="icon-button"
           type="button"
-          onClick={() => onDecrease(product.id)}
+          onClick={() => decrease(product.id)}
           aria-label={`Decrease quantity of ${product.name}`}
         >
           −
@@ -31,7 +31,7 @@ function CartRow({ line, onIncrease, onDecrease, onRemove }: CartRowProps) {
         <button
           className="icon-button"
           type="button"
-          onClick={() => onIncrease(product.id)}
+          onClick={() => increase(product.id)}
           aria-label={`Increase quantity of ${product.name}`}
         >
           +
@@ -43,7 +43,7 @@ function CartRow({ line, onIncrease, onDecrease, onRemove }: CartRowProps) {
       <button
         className="link-button"
         type="button"
-        onClick={() => onRemove(product.id)}
+        onClick={() => remove(product.id)}
         aria-label={`Remove ${product.name} from cart`}
       >
         Remove

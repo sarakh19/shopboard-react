@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -6,9 +8,9 @@ function Hero() {
         Browse bags, shoes, and accessories, then build your cart. Your cart is
         saved in this browser.
       </p>
-      <a className="button" href="#products">
+      <Link className="button" to="/products">
         Browse products
-      </a>
+      </Link>
     </section>
   )
 }
