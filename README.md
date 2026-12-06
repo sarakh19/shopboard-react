@@ -1,5 +1,7 @@
 # ShopBoard React
 
+[![CI](https://github.com/sarakh19/shopboard-react/actions/workflows/ci.yml/badge.svg)](https://github.com/sarakh19/shopboard-react/actions/workflows/ci.yml)
+
 A multi-page shopping app built with **React, TypeScript, and Vite**. Day 4 built the
 components; Day 5 added routing, one shared cart, a validated checkout, and Suspense / Error
 Boundary loading and error states.
@@ -19,13 +21,14 @@ check out with a validated form.
 | Errors   | react-error-boundary                                                           |
 | Language | TypeScript (strict mode)                                                       |
 | Build    | Vite                                                                           |
-| Quality  | ESLint, Prettier, Husky, lint-staged                                           |
+| Quality  | ESLint, Prettier, Husky, lint-staged, GitHub Actions CI                        |
+| Tests    | `node:test` unit tests for the pure cart and product logic                     |
 | Styling  | Plain CSS (mobile-first, light and dark) + Tailwind CSS for shadcn/ui          |
 | Data     | [ShopBoard API](https://shopboard-api.vercel.app); `localStorage` for the cart |
 
 ## Getting started
 
-Requirements: Node.js 20 or newer.
+Requirements: Node.js 20 or newer (the unit tests need Node.js 22.18+ or 24, which run TypeScript directly).
 
 ```bash
 npm install        # install dependencies (also installs the Husky git hook)
@@ -37,6 +40,7 @@ Other commands:
 ```bash
 npm run typecheck     # TypeScript type checking (tsc -b)
 npm run lint          # ESLint (fails on any warning)
+npm test              # unit tests for cart and product logic (node:test, no extra libraries)
 npm run format        # format all files with Prettier
 npm run format:check  # check formatting
 npm run build         # type-check + production build into dist/
@@ -45,6 +49,8 @@ npm run preview       # serve the production build
 
 Before each commit, Husky runs **lint-staged**, which runs ESLint and Prettier on the staged
 files. A lint error stops the commit.
+
+On every push, **GitHub Actions** runs lint, typecheck, the unit tests, and the production build.
 
 ## Routes
 
